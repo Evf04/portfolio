@@ -34,6 +34,7 @@
     color: var(--muted);
     font-weight: 500;
     max-width: 72ch;
+    text-wrap: pretty;
     margin: 0;
   }
 }
@@ -75,22 +76,12 @@
     gap: 6px;
 
     .dossier-badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
-      line-height: 1;
-
-      @include tablet-large {
-        font-size: 10px;
-        letter-spacing: 0.07em;
-      }
-
-      @include mobile {
-        font-size: 9.5px;
-        letter-spacing: 0.06em;
-      }
+      line-height: 1.2;
     }
 
     .dossier-title {
@@ -100,6 +91,7 @@
       margin: 0;
       line-height: 1.2;
       letter-spacing: -0.01em;
+      text-wrap: balance;
 
       a {
         color: inherit;
@@ -121,28 +113,28 @@
     flex-shrink: 0;
 
     .dossier-prod-note {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
       letter-spacing: 0.02em;
-      opacity: 0.8;
-      max-width: 260px;
+      opacity: 0.88;
+      max-width: 280px;
       text-align: right;
-      line-height: 1.35;
+      line-height: 1.4;
 
       @include tablet-large {
         text-align: left;
         max-width: none;
-        font-size: 10.5px;
+        font-size: 12px;
       }
 
       @include mobile {
-        font-size: 10px;
-        line-height: 1.35;
+        font-size: 12px;
+        line-height: 1.4;
       }
     }
 
     .btn-live-demo {
-      height: 44px;
+      min-height: 44px;
       padding: 0 22px;
       display: inline-flex;
       align-items: center;
@@ -160,29 +152,29 @@
 
       &:hover {
         background: var(--accent);
-        color: #050a0d;
+        color: var(--accent-ink);
         transform: translateY(-2px);
       }
 
       @include tablet-large {
-        height: 38px;
-        padding: 0 16px;
-        font-size: 11px;
-        border-radius: 5px;
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 12px;
+        border-radius: 6px;
       }
 
       @include tablet {
-        height: 36px;
-        padding: 0 14px;
-        font-size: 10.5px;
+        min-height: 44px;
+        padding: 0 16px;
+        font-size: 12px;
       }
 
       @include mobile {
-        height: 34px;
-        padding: 0 12px;
-        font-size: 10px;
+        min-height: 44px;
+        padding: 0 16px;
+        font-size: 12px;
         letter-spacing: 0.04em;
-        border-radius: 5px;
+        border-radius: 6px;
       }
     }
 
@@ -309,7 +301,7 @@
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #080f15;
+    background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 6px;
     overflow: hidden;
@@ -423,11 +415,11 @@
     font-size: 12px;
     color: var(--muted);
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.45;
     transition: opacity 0.14s ease, transform 0.14s ease;
 
     @include tablet-large {
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.45;
     }
 
@@ -507,7 +499,7 @@
     flex-direction: column;
 
     .breakdown-heading {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
       color: var(--ink);
       text-transform: uppercase;
@@ -524,10 +516,11 @@
       font-size: 14px;
       color: var(--muted);
       line-height: 1.65;
+      text-wrap: pretty;
       margin: 0;
 
       @include mobile {
-        font-size: 13.5px;
+        font-size: 14px;
         line-height: 1.6;
       }
     }
@@ -541,9 +534,10 @@
       gap: 10px;
 
       li {
-        font-size: 13px;
+        font-size: 14px;
         color: var(--ink);
         line-height: 1.5;
+        text-wrap: pretty;
         position: relative;
         padding-left: 16px;
 
@@ -556,8 +550,8 @@
         }
 
         @include mobile {
-          font-size: 12.5px;
-          line-height: 1.48;
+          font-size: 14px;
+          line-height: 1.5;
         }
       }
     }
@@ -570,19 +564,14 @@
       padding-top: 16px;
 
       .tech-tag {
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 700;
         color: var(--ink);
         background: var(--input-bg);
         border: 1px solid var(--card-border);
-        padding: 3px 8px;
+        padding: 4px 10px;
         border-radius: 4px;
         letter-spacing: 0.02em;
-
-        @include mobile {
-          font-size: 10.5px;
-          padding: 3px 7px;
-        }
       }
     }
   }
@@ -652,7 +641,7 @@
 
     &:hover {
       background: var(--accent);
-      color: #04080c;
+      color: var(--accent-ink);
       border-color: var(--accent);
       transform: rotate(90deg);
     }
@@ -665,10 +654,10 @@
     }
 
     @include mobile {
-      top: -46px;
-      right: 4px;
-      width: 38px;
-      height: 38px;
+      top: -50px;
+      right: 0;
+      width: 44px;
+      height: 44px;
     }
   }
 
@@ -678,11 +667,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #000000;
+    background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--line);
 
     img {
       max-width: 100%;
@@ -697,7 +686,7 @@
 
   .lightbox-caption {
     margin: 12px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--muted);
     font-weight: 500;
     text-align: center;

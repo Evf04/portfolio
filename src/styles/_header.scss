@@ -14,6 +14,7 @@
   }
 }
 
+html.light-theme,
 body.light-theme {
   .topbar {
     background: rgba(241, 244, 247, 0.88);
@@ -57,7 +58,7 @@ body.light-theme {
   }
 
   @include mobile {
-    font-size: 17px;
+    font-size: 18px;
   }
 }
 
@@ -116,8 +117,8 @@ body.light-theme {
 }
 
 .social-btn {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -129,6 +130,11 @@ body.light-theme {
   padding: 0;
   text-decoration: none;
   transition: border-color $transition-fast, transform $transition-fast, color $transition-fast;
+
+  @include tablet {
+    width: 44px;
+    height: 44px;
+  }
 
   &:hover {
     border-color: var(--accent);
@@ -151,8 +157,8 @@ body.light-theme {
 }
 
 .theme-toggle {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -165,6 +171,11 @@ body.light-theme {
   position: relative;
   overflow: hidden;
   transition: border-color $transition-fast, transform $transition-fast, color $transition-fast;
+
+  @include tablet {
+    width: 44px;
+    height: 44px;
+  }
 
   &:hover {
     border-color: var(--accent);
@@ -216,8 +227,8 @@ body.light-theme {
 
 
 .lang-toggle {
-  width: 72px;
-  height: 28px;
+  min-width: 72px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -229,8 +240,12 @@ body.light-theme {
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  padding: 0;
+  padding: 0 12px;
   transition: border-color $transition-fast;
+
+  @include tablet {
+    height: 44px;
+  }
 
   &:hover {
     border-color: var(--accent);
@@ -266,15 +281,39 @@ html[lang="es"] .lang-toggle .lang-en {
 
 .mobile-nav-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
   color: var(--ink);
-  font-size: 20px;
   cursor: pointer;
-  padding: 4px;
+  padding: 0;
+  transition: border-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--card-border);
+  }
+
+  .menu-icon-close {
+    display: none;
+  }
+
+  &[aria-expanded="true"] {
+    .menu-icon-open {
+      display: none;
+    }
+
+    .menu-icon-close {
+      display: block;
+    }
+  }
 
   @include tablet {
-    display: block;
+    display: inline-flex;
   }
 }
 

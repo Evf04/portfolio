@@ -27,10 +27,11 @@
       color: var(--accent);
       font-style: normal;
     }
+    text-wrap: balance;
   }
 
   .masthead-lead {
-    font-size: clamp(16px, 1.35vw, 19px);
+    font-size: clamp(16px, 1.35vw, 18px);
     line-height: 1.65;
     color: var(--muted);
     font-weight: 500;
@@ -75,7 +76,7 @@
   }
 
   .specs-title {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -114,22 +115,17 @@
     gap: 6px;
 
     dt {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
       line-height: 1;
-
-      @include mobile {
-        font-size: 10px;
-        letter-spacing: 0.07em;
-      }
     }
 
     dd {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--muted);
       line-height: 1.5;
 
@@ -137,7 +133,7 @@
         display: block;
         color: var(--ink);
         font-weight: 700;
-        font-size: 14.5px;
+        font-size: 15px;
         margin-bottom: 3px;
         letter-spacing: -0.01em;
       }
@@ -154,17 +150,12 @@
       background: var(--input-bg);
       border: 1px solid var(--card-border);
       color: var(--ink);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.02em;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 4px;
       line-height: 1.4;
-
-      @include mobile {
-        font-size: 10.5px;
-        padding: 3px 7px;
-      }
     }
   }
 }
@@ -176,7 +167,7 @@
   gap: clamp(48px, 6vw, 68px);
 
   .section-title {
-    font-size: clamp(17px, 2.2vw, 20px);
+    font-size: clamp(18px, 2.2vw, 20px);
     font-weight: 700;
     color: var(--ink);
     text-transform: uppercase;
@@ -185,7 +176,7 @@
     margin: 0 0 18px;
 
     @include mobile {
-      font-size: 16.5px;
+      font-size: 16px;
       margin-bottom: 14px;
     }
   }
@@ -196,6 +187,7 @@
       font-size: 15px;
       line-height: 1.72;
       max-width: 65ch;
+      text-wrap: pretty;
       margin-bottom: 18px;
 
       &:last-child {
@@ -203,7 +195,7 @@
       }
 
       @include mobile {
-        font-size: 14.5px;
+        font-size: 15px;
         line-height: 1.68;
       }
     }
@@ -244,17 +236,19 @@
         text-transform: uppercase;
         letter-spacing: 0.02em;
         line-height: 1.35;
+        text-wrap: balance;
 
         @include mobile {
-          font-size: 14.5px;
+          font-size: 15px;
         }
       }
 
       p {
         color: var(--muted);
-        font-size: 14.5px;
+        font-size: 15px;
         line-height: 1.68;
         max-width: 62ch;
+        text-wrap: pretty;
         margin: 0;
 
         @include mobile {

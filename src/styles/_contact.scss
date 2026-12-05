@@ -76,7 +76,7 @@
     }
 
     @include tablet-large {
-      font-size: 46px;
+      font-size: 44px;
       margin-bottom: 14px;
     }
 
@@ -97,19 +97,20 @@
     color: var(--muted);
     font-weight: 500;
     max-width: 65ch;
+    text-wrap: pretty;
     margin: 0;
 
     @include tablet-large {
-      font-size: 16.5px;
+      font-size: 16px;
     }
 
     @include tablet {
-      font-size: 15.5px;
+      font-size: 16px;
       line-height: 1.6;
     }
 
     @include mobile {
-      font-size: 14.5px;
+      font-size: 15px;
       line-height: 1.58;
     }
   }
@@ -156,17 +157,12 @@
     flex-wrap: wrap;
 
     .channel-badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
       line-height: 1;
-
-      @include mobile {
-        font-size: 10px;
-        letter-spacing: 0.07em;
-      }
     }
   }
 
@@ -234,7 +230,7 @@
 
       &:hover {
         background: var(--accent);
-        color: #050a0d;
+        color: var(--accent-ink);
         transform: translateY(-2px);
       }
 
@@ -286,16 +282,12 @@
       text-decoration: none;
 
       .meta-label {
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--accent);
         line-height: 1;
-
-        @include mobile {
-          font-size: 10px;
-        }
       }
 
       .meta-val {
@@ -303,14 +295,8 @@
         font-weight: 600;
         color: var(--ink);
         line-height: 1.35;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        overflow-wrap: anywhere;
         transition: color $transition-fast;
-
-        @include mobile {
-          font-size: 13.5px;
-        }
       }
 
       &.footer-meta-link:hover .meta-val {
@@ -339,7 +325,7 @@ html.light-theme {
 
     &:hover {
       background: var(--accent);
-      color: #ffffff;
+      color: var(--accent-ink);
     }
   }
 }

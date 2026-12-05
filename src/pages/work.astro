@@ -6,7 +6,7 @@ import Layout from "../layouts/Layout.astro";
   title="Selected Work & Case Studies | Elias Velasquez"
   description="Explore web applications, booking systems, and freelance projects built by Elias Velasquez."
 >
-  <main class="page-container work-page">
+  <main id="main-content" class="page-container work-page" tabindex="-1">
     <header class="work-header">
       <h1 class="page-title">
         <span data-en="Selected work" data-es="Trabajos seleccionados">
@@ -448,10 +448,17 @@ import Layout from "../layouts/Layout.astro";
     </div>
 
     <!-- Image Preview Lightbox Modal -->
-    <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image Preview">
+    <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxCaption">
       <div class="lightbox-overlay" id="lightboxOverlay"></div>
       <div class="lightbox-container">
-        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">
+        <button
+          class="lightbox-close"
+          id="lightboxClose"
+          type="button"
+          aria-label="Close preview"
+          data-aria-en="Close preview"
+          data-aria-es="Cerrar vista previa"
+        >
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -467,14 +474,34 @@ import Layout from "../layouts/Layout.astro";
 
   <script is:inline>
     function initWorkInteractiveSnapshots() {
+      const workMain = document.querySelector(".work-page");
+      if (!workMain || workMain.dataset.snapInit === "1") return;
+      workMain.dataset.snapInit = "1";
+
       const lightbox = document.getElementById("imageLightbox");
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxCaption = document.getElementById("lightboxCaption");
       const lightboxClose = document.getElementById("lightboxClose");
       const lightboxOverlay = document.getElementById("lightboxOverlay");
+      let lastTriggerEl = null;
 
-      function openLightbox(src, alt, captionText) {
+      function getCurrentLang() {
+        return document.documentElement.getAttribute("data-lang") || document.documentElement.getAttribute("lang") || "en";
+      }
+
+      function getActiveCaptionText(slot) {
+        const captionEl = slot?.querySelector(".snap-caption");
+        if (!captionEl) return "";
+        const lang = getCurrentLang();
+        const attrVal = captionEl.getAttribute(`data-${lang}`);
+        if (attrVal) return attrVal;
+        const activeSpan = captionEl.querySelector(`.lang-${lang}`);
+        return activeSpan ? activeSpan.textContent || "" : captionEl.textContent || "";
+      }
+
+      function openLightbox(src, alt, captionText, triggerEl) {
         if (!lightbox || !lightboxImg) return;
+        lastTriggerEl = triggerEl || document.activeElement;
         lightboxImg.src = src;
         lightboxImg.alt = alt || "Enlarged preview";
         if (lightboxCaption) {
@@ -483,6 +510,9 @@ import Layout from "../layouts/Layout.astro";
         lightbox.classList.add("active");
         lightbox.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          lightboxClose?.focus();
+        });
       }
 
       function closeLightbox() {
@@ -491,19 +521,31 @@ import Layout from "../layouts/Layout.astro";
         lightbox.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
         if (lightboxImg) {
-          lightboxImg.src = "";
+          lightboxImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E";
+        }
+        if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus();
+          lastTriggerEl = null;
         }
       }
 
-      if (lightboxClose) lightboxClose.onclick = closeLightbox;
-      if (lightboxOverlay) lightboxOverlay.onclick = closeLightbox;
-      if (lightboxImg) lightboxImg.onclick = closeLightbox;
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      if (lightboxOverlay) lightboxOverlay.addEventListener("click", closeLightbox);
+      if (lightboxImg) lightboxImg.addEventListener("click", closeLightbox);
 
-      document.onkeydown = (e) => {
-        if (e.key === "Escape" && lightbox?.classList.contains("active")) {
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox?.classList.contains("active")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
           closeLightbox();
+          return;
         }
-      };
+        if (e.key === "Tab") {
+          // Keep focus contained inside the modal dialog (close button is the sole interactive control)
+          e.preventDefault();
+          lightboxClose?.focus();
+        }
+      });
 
       function swapSnapshots(mainSlot, thumbSlot) {
         const mainFrame = mainSlot.querySelector(".snapshot-frame");
@@ -520,7 +562,6 @@ import Layout from "../layouts/Layout.astro";
         mainCaption.classList.add("snap-swapping");
 
         setTimeout(() => {
-          // Swap image attributes
           const tempSrc = mainImg.src;
           const tempAlt = mainImg.alt;
           const tempWidth = mainImg.getAttribute("width");
@@ -536,10 +577,8 @@ import Layout from "../layouts/Layout.astro";
           if (tempWidth) thumbImg.setAttribute("width", tempWidth);
           if (tempHeight) thumbImg.setAttribute("height", tempHeight);
 
-          // Swap caption attributes and inner lang-text spans
           const tempEn = mainCaption.getAttribute("data-en") || "";
           const tempEs = mainCaption.getAttribute("data-es") || "";
-
           const thumbEn = thumbCaption.getAttribute("data-en") || "";
           const thumbEs = thumbCaption.getAttribute("data-es") || "";
 
@@ -551,8 +590,7 @@ import Layout from "../layouts/Layout.astro";
             mainEnSpan.textContent = thumbEn;
             mainEsSpan.textContent = thumbEs;
           } else {
-            const currentLang = document.documentElement.getAttribute("data-lang") || document.documentElement.getAttribute("lang") || "en";
-            mainCaption.textContent = currentLang === "es" ? thumbEs : thumbEn;
+            mainCaption.textContent = getCurrentLang() === "es" ? thumbEs : thumbEn;
           }
 
           thumbCaption.setAttribute("data-en", tempEn);
@@ -563,8 +601,7 @@ import Layout from "../layouts/Layout.astro";
             thumbEnSpan.textContent = tempEn;
             thumbEsSpan.textContent = tempEs;
           } else {
-            const currentLang = document.documentElement.getAttribute("data-lang") || document.documentElement.getAttribute("lang") || "en";
-            thumbCaption.textContent = currentLang === "es" ? tempEs : tempEn;
+            thumbCaption.textContent = getCurrentLang() === "es" ? tempEs : tempEn;
           }
 
           requestAnimationFrame(() => {
@@ -575,6 +612,16 @@ import Layout from "../layouts/Layout.astro";
         }, 140);
       }
 
+      function bindZoomFrame(frame, slot, ariaEn, ariaEs) {
+        const lang = getCurrentLang();
+        frame.classList.add("clickable-snap");
+        frame.setAttribute("tabindex", "0");
+        frame.setAttribute("role", "button");
+        frame.setAttribute("data-aria-en", ariaEn);
+        frame.setAttribute("data-aria-es", ariaEs);
+        frame.setAttribute("aria-label", lang === "es" ? ariaEs : ariaEn);
+      }
+
       const galleries = document.querySelectorAll(".dossier-snapshots");
       galleries.forEach((gallery) => {
         if (gallery.classList.contains("snapshots-duo")) {
@@ -583,25 +630,21 @@ import Layout from "../layouts/Layout.astro";
             const frame = slot.querySelector(".snapshot-frame");
             if (!frame) return;
 
-            frame.classList.add("clickable-snap");
-            frame.setAttribute("tabindex", "0");
-            frame.setAttribute("role", "button");
-            frame.setAttribute("aria-label", "Ver imagen ampliada / Enlarge snapshot preview");
+            bindZoomFrame(frame, slot, "Enlarge snapshot preview", "Ampliar vista previa");
 
-            frame.onclick = () => {
+            frame.addEventListener("click", () => {
               const img = frame.querySelector("img");
-              const captionEl = slot.querySelector(".snap-caption");
               if (img) {
-                openLightbox(img.src, img.alt, captionEl?.textContent || "");
+                openLightbox(img.src, img.alt, getActiveCaptionText(slot), frame);
               }
-            };
+            });
 
-            frame.onkeydown = (e) => {
+            frame.addEventListener("keydown", (e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 frame.click();
               }
-            };
+            });
           });
           return;
         }
@@ -612,25 +655,21 @@ import Layout from "../layouts/Layout.astro";
 
         const mainFrame = mainSlot.querySelector(".snapshot-frame");
         if (mainFrame) {
-          mainFrame.classList.add("clickable-snap");
-          mainFrame.setAttribute("tabindex", "0");
-          mainFrame.setAttribute("role", "button");
-          mainFrame.setAttribute("aria-label", "Ver imagen ampliada / Enlarge snapshot preview");
+          bindZoomFrame(mainFrame, mainSlot, "Enlarge snapshot preview", "Ampliar vista previa");
 
-          mainFrame.onclick = () => {
+          mainFrame.addEventListener("click", () => {
             const mainImg = mainFrame.querySelector("img");
-            const captionEl = mainSlot.querySelector(".snap-caption");
             if (mainImg) {
-              openLightbox(mainImg.src, mainImg.alt, captionEl?.textContent || "");
+              openLightbox(mainImg.src, mainImg.alt, getActiveCaptionText(mainSlot), mainFrame);
             }
-          };
+          });
 
-          mainFrame.onkeydown = (e) => {
+          mainFrame.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
               mainFrame.click();
             }
-          };
+          });
         }
 
         const thumbSlots = subGrid.querySelectorAll(".snapshot-slot");
@@ -638,30 +677,31 @@ import Layout from "../layouts/Layout.astro";
           const thumbFrame = thumbSlot.querySelector(".snapshot-frame");
           if (!thumbFrame) return;
 
-          thumbFrame.classList.add("clickable-snap");
-          thumbFrame.setAttribute("tabindex", "0");
-          thumbFrame.setAttribute("role", "button");
-          thumbFrame.setAttribute("aria-label", "Toca para ver en vista principal / Tap to switch to main preview");
+          bindZoomFrame(
+            thumbFrame,
+            thumbSlot,
+            "Open or switch snapshot preview",
+            "Abrir o cambiar vista previa"
+          );
 
-          thumbFrame.onclick = () => {
+          thumbFrame.addEventListener("click", () => {
             const isTabletOrMobile = window.matchMedia("(max-width: 1040px)").matches;
             if (isTabletOrMobile) {
               swapSnapshots(mainSlot, thumbSlot);
             } else {
               const thumbImg = thumbFrame.querySelector("img");
-              const captionEl = thumbSlot.querySelector(".snap-caption");
               if (thumbImg) {
-                openLightbox(thumbImg.src, thumbImg.alt, captionEl?.textContent || "");
+                openLightbox(thumbImg.src, thumbImg.alt, getActiveCaptionText(thumbSlot), thumbFrame);
               }
             }
-          };
+          });
 
-          thumbFrame.onkeydown = (e) => {
+          thumbFrame.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
               thumbFrame.click();
             }
-          };
+          });
         });
       });
     }

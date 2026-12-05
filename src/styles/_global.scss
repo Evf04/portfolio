@@ -1,8 +1,8 @@
 @use "variables" as *;
 
 :root {
-  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --page: #{$page-dark};
   --ink: #{$ink-dark};
@@ -10,6 +10,7 @@
   --line: rgba(255, 255, 255, 0.06);
   --panel: #{$panel-dark};
   --accent: #{$accent};
+  --accent-ink: #050a0d;
   --accent-deep: #{$accent-deep};
   --accent-mid: #{$accent-mid};
   --accent-soft: #{$accent-soft};
@@ -141,6 +142,35 @@ button {
 }
 
 // Interactive Focus Management & Craft Details
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--panel);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+  transform: translateY(-140%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform $transition-fast, opacity $transition-fast;
+
+  &:focus-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -163,13 +193,14 @@ body.light-theme {
   --card-border: rgba(0, 0, 0, 0.09);
   --input-bg: #e9eff1;
   --accent: #{$accent-light};
+  --accent-ink: #ffffff;
   --accent-deep: #{$accent-deep-light};
   --accent-mid: #{$accent-mid-light};
   --accent-soft: #{$accent-soft-light};
   --accent-glow: #{$accent-glow-light};
 
   .page-title {
-    color: #070c11;
+    color: var(--ink);
   }
 }
 
@@ -187,15 +218,19 @@ html[lang="es"] .lang-text.lang-en {
   display: none !important;
 }
 
-// Accessibility: Motion Sensitivity Accommodation
+// Accessibility: Motion Sensitivity Accommodation (suppress spatial motion, keep subtle state clarity)
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 0.12s !important;
   }
 }
 

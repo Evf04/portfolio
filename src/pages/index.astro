@@ -7,7 +7,7 @@ import WaveArt from "../components/WaveArt.astro";
   title="Elias Velasquez | Full-Stack Developer"
   description="Portfolio of Elias Velasquez Fuentes - Systems Engineering student and Full-Stack Developer specializing in Astro, JavaScript, Sass, Supabase, and PostgreSQL."
 >
-  <main class="hero" aria-labelledby="hero-title">
+  <main id="main-content" class="hero" aria-labelledby="hero-title" tabindex="-1">
     <div class="hero-inner">
       <div class="hero-copy">
         <h1 id="hero-title" class="hero-heading">
@@ -59,7 +59,7 @@ import WaveArt from "../components/WaveArt.astro";
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </button>
-            <span class="carousel-title" id="carousel-active-title">
+            <span class="carousel-title" id="carousel-active-title" aria-live="polite">
               <span class="lang-text lang-en">Sorteo Adidas Oasis</span>
               <span class="lang-text lang-es">Sorteo Adidas Oasis</span>
             </span>
@@ -95,6 +95,7 @@ import WaveArt from "../components/WaveArt.astro";
               aria-selected="false"
               aria-controls="panel-superstar"
               id="tab-superstar"
+              tabindex="-1"
               data-target="panel-superstar"
               data-title-en="Hotel Superstar"
               data-title-es="Hotel Superstar"
@@ -112,14 +113,15 @@ import WaveArt from "../components/WaveArt.astro";
               aria-selected="false"
               aria-controls="panel-oasis"
               id="tab-oasis"
+              tabindex="-1"
               data-target="panel-oasis"
-              data-title-en="Adidas Originals"
-              data-title-es="Adidas Originals"
+              data-title-en="Original Forever"
+              data-title-es="Original Forever"
               type="button"
             >
               <span class="dossier-indicator" aria-hidden="true"></span>
               <div class="dossier-text">
-                <span class="dossier-name" data-en="Adidas Originals" data-es="Adidas Originals">Adidas Originals</span>
+                <span class="dossier-name" data-en="Original Forever" data-es="Original Forever">Original Forever</span>
               </div>
             </button>
           </div>
@@ -236,9 +238,12 @@ import WaveArt from "../components/WaveArt.astro";
 
 <script>
   function setupShowcaseStage() {
+    const stageScreen = document.querySelector<HTMLElement>('.stage-screen');
+    if (!stageScreen || stageScreen.dataset.stageInit === '1') return;
+    stageScreen.dataset.stageInit = '1';
+
     const dossierItems = Array.from(document.querySelectorAll<HTMLButtonElement>('.stage-dossier-item'));
     const slides = Array.from(document.querySelectorAll<HTMLElement>('.stage-slide'));
-    const stageScreen = document.querySelector<HTMLElement>('.stage-screen');
     const carouselPrevBtn = document.getElementById('carousel-btn-prev');
     const carouselNextBtn = document.getElementById('carousel-btn-next');
     const carouselTitleEl = document.getElementById('carousel-active-title');
@@ -308,18 +313,32 @@ import WaveArt from "../components/WaveArt.astro";
       });
     });
 
-    // Mobile Swipe Gesture Support
+    // Mobile Swipe Gesture Support with vertical-scroll axis lock
     let touchStartX = 0;
-    let touchEndX = 0;
-    stageScreen?.addEventListener('touchstart', (e: TouchEvent) => {
-      touchStartX = e.changedTouches[0].screenX;
+    let touchStartY = 0;
+    let trackingSwipe = false;
+
+    stageScreen.addEventListener('touchstart', (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        trackingSwipe = false;
+        return;
+      }
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      trackingSwipe = true;
     }, { passive: true });
 
-    stageScreen?.addEventListener('touchend', (e: TouchEvent) => {
-      touchEndX = e.changedTouches[0].screenX;
-      const diff = touchEndX - touchStartX;
-      if (Math.abs(diff) > 40) {
-        if (diff < 0) {
+    stageScreen.addEventListener('touchcancel', () => {
+      trackingSwipe = false;
+    }, { passive: true });
+
+    stageScreen.addEventListener('touchend', (e: TouchEvent) => {
+      if (!trackingSwipe || e.changedTouches.length === 0) return;
+      trackingSwipe = false;
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      const diffY = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
+        if (diffX < 0) {
           activateSlide((currentIndex + 1) % slides.length);
         } else {
           activateSlide((currentIndex - 1 + slides.length) % slides.length);
