@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="404 — Page Not Found | Elias Velasquez"
+  description="The requested page could not be found on Elias Velasquez's developer portfolio."
+>
+  <main id="main-content" class="page-container contact-page" tabindex="-1">
+    <div class="contact-wrapper">
+      <header class="contact-header">
+        <h1 class="page-title">
+          <span data-en="404" data-es="404">404</span>
+          <strong data-en="Page not found." data-es="Página no encontrada.">
+            <span class="lang-text lang-en">Page not found.</span>
+            <span class="lang-text lang-es">Página no encontrada.</span>
+          </strong>
+        </h1>
+
+        <p
+          class="page-description"
+          data-en="The route you requested does not exist or may have moved. Head back to the overview or jump straight into the case studies."
+          data-es="La ruta que solicitaste no existe o pudo haberse movido. Regresa al inicio o explora directamente los casos de estudio."
+        >
+          <span class="lang-text lang-en">The route you requested does not exist or may have moved. Head back to the overview or jump straight into the case studies.</span>
+          <span class="lang-text lang-es">La ruta que solicitaste no existe o pudo haberse movido. Regresa al inicio o explora directamente los casos de estudio.</span>
+        </p>
+      </header>
+
+      <div class="contact-single-card">
+        <div class="card-main-row">
+          <a href="/" class="btn-email-action">
+            <span data-en="Back to Home" data-es="Volver al Inicio">
+              <span class="lang-text lang-en">Back to Home</span>
+              <span class="lang-text lang-es">Volver al Inicio</span>
+            </span>
+          </a>
+
+          <a href="/work" class="secondary-action">
+            <span data-en="View Case Studies" data-es="Ver Casos de Estudio">
+              <span class="lang-text lang-en">View Case Studies</span>
+              <span class="lang-text lang-es">Ver Casos de Estudio</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

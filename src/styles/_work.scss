@@ -263,37 +263,12 @@
 
     @include tablet-large {
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-
-      .snapshot-slot {
-        gap: 0;
-
-        .snap-caption {
-          display: none !important;
-        }
-      }
-
-      .snapshot-frame {
-        cursor: pointer;
-
-        &::before {
-          display: none !important;
-        }
-
-        &:hover {
-          border-color: var(--accent);
-          transform: translateY(-2px);
-        }
-
-        &:active {
-          transform: scale(0.98);
-        }
-      }
+      gap: 14px;
     }
 
     @include mobile {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
   }
 
@@ -525,6 +500,48 @@
       }
     }
 
+    .dossier-proof-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .dossier-press {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+
+      .press-label {
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .press-link {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--card-border);
+        text-underline-offset: 3px;
+        padding: 4px 0;
+        transition: color $transition-fast, text-decoration-color $transition-fast;
+
+        &:hover {
+          color: var(--accent);
+          text-decoration-color: var(--accent);
+        }
+      }
+
+      .press-sep {
+        color: var(--muted);
+        user-select: none;
+      }
+    }
+
     .deliverables-list {
       list-style: none;
       padding: 0;
@@ -614,6 +631,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 10px;
     z-index: 1;
     transform: scale(0.96) translateY(8px);
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -623,10 +641,54 @@
     transform: scale(1) translateY(0);
   }
 
+  .lightbox-toolbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .lightbox-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    .lightbox-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+      &:hover:not(:disabled) {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+    }
+
+    .lightbox-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 4px;
+    }
+  }
+
   .lightbox-close {
-    position: absolute;
-    top: -50px;
-    right: 0;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -637,6 +699,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    flex-shrink: 0;
     transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, transform $transition-fast;
 
     &:hover {
@@ -645,25 +708,11 @@
       border-color: var(--accent);
       transform: rotate(90deg);
     }
-
-    @include tablet {
-      width: 44px;
-      height: 44px;
-      top: -50px;
-      right: 0;
-    }
-
-    @include mobile {
-      top: -50px;
-      right: 0;
-      width: 44px;
-      height: 44px;
-    }
   }
 
   .lightbox-media {
     width: 100%;
-    max-height: calc(88vh - 48px);
+    max-height: calc(92vh - 110px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -675,7 +724,7 @@
 
     img {
       max-width: 100%;
-      max-height: calc(88vh - 48px);
+      max-height: calc(92vh - 110px);
       width: auto;
       height: auto;
       object-fit: contain;

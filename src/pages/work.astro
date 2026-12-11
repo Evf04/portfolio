@@ -402,6 +402,75 @@ import Layout from "../layouts/Layout.astro";
               <span class="lang-text lang-en">Developed as a freelance production platform for an agency-led brand campaign, the 'Original Forever' launch required a zero-latency reservation interface capable of enforcing strict store capacity limits across multiple retail locations in Argentina.</span>
               <span class="lang-text lang-es">Desarrollado como proyecto freelance para una campaña de marca, el lanzamiento 'Original Forever' requería una interfaz de reserva de latencia cero capaz de gestionar cupos estrictos por tienda en múltiples ubicaciones de Argentina.</span>
             </p>
+            <div class="dossier-proof-list">
+              <p class="dossier-press">
+                <span class="press-label" data-en="adidas Argentina:" data-es="adidas Argentina:">
+                  <span class="lang-text lang-en">adidas Argentina:</span>
+                  <span class="lang-text lang-es">adidas Argentina:</span>
+                </span>
+                <a
+                  href="https://www.instagram.com/reel/DQNZoZ3kTy2/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-link"
+                >Reel</a>
+                <span class="press-sep" aria-hidden="true">·</span>
+                <a
+                  href="https://www.instagram.com/p/DQeqmkpEd3c/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-link"
+                >Post</a>
+              </p>
+
+              <p class="dossier-press">
+                <span class="press-label" data-en="Press:" data-es="Prensa:">
+                  <span class="lang-text lang-en">Press:</span>
+                  <span class="lang-text lang-es">Prensa:</span>
+                </span>
+                <a
+                  href="https://rocktambulos.com/oasis-y-adidas-anuncian-original-forever-30-anos-de-estilo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-link"
+                >Rocktámbulos</a>
+                <span class="press-sep" aria-hidden="true">·</span>
+                <a
+                  href="https://www.lavoz.com.ar/espectaculos/musica/oasis-x-adidas-la-coleccion-ya-tiene-fecha-de-lanzamiento-y-precios-razonables/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-link"
+                >La Voz</a>
+                <span class="press-sep" aria-hidden="true">·</span>
+                <a
+                  href="https://indiehoy.com/noticias/la-coleccion-adidas-x-oasis-llega-a-la-argentina-como-comprar/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-link"
+                >Indie Hoy</a>
+                <span class="press-sep" aria-hidden="true">·</span>
+                <a
+                  href="https://90mas10.com/2025/10/24/original-forever-oasis-y-adidas-una-alianza-que-marco-generaciones/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-link"
+                >90+10</a>
+                <span class="press-sep" aria-hidden="true">·</span>
+                <a
+                  href="https://portalpublicitario.com/archivos/11536"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-link"
+                >Portal Publicitario</a>
+                <span class="press-sep" aria-hidden="true">·</span>
+                <a
+                  href="https://www.instagram.com/p/DQZc5XLjqFm/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-link"
+                >mansa.musica</a>
+              </p>
+            </div>
           </div>
 
           <div class="dossier-column">
@@ -451,19 +520,49 @@ import Layout from "../layouts/Layout.astro";
     <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxCaption">
       <div class="lightbox-overlay" id="lightboxOverlay"></div>
       <div class="lightbox-container">
-        <button
-          class="lightbox-close"
-          id="lightboxClose"
-          type="button"
-          aria-label="Close preview"
-          data-aria-en="Close preview"
-          data-aria-es="Cerrar vista previa"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <div class="lightbox-toolbar">
+          <div class="lightbox-nav">
+            <button
+              class="lightbox-nav-btn"
+              id="lightboxPrev"
+              type="button"
+              aria-label="Previous image"
+              data-aria-en="Previous image"
+              data-aria-es="Imagen anterior"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <span class="lightbox-counter" id="lightboxCounter" aria-live="polite">1 / 1</span>
+            <button
+              class="lightbox-nav-btn"
+              id="lightboxNext"
+              type="button"
+              aria-label="Next image"
+              data-aria-en="Next image"
+              data-aria-es="Siguiente imagen"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <button
+            class="lightbox-close"
+            id="lightboxClose"
+            type="button"
+            aria-label="Close preview"
+            data-aria-en="Close preview"
+            data-aria-es="Cerrar vista previa"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
         <div class="lightbox-media">
           <img id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Enlarged snapshot preview" />
         </div>
@@ -482,8 +581,14 @@ import Layout from "../layouts/Layout.astro";
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxCaption = document.getElementById("lightboxCaption");
       const lightboxClose = document.getElementById("lightboxClose");
+      const lightboxPrev = document.getElementById("lightboxPrev");
+      const lightboxNext = document.getElementById("lightboxNext");
+      const lightboxCounter = document.getElementById("lightboxCounter");
       const lightboxOverlay = document.getElementById("lightboxOverlay");
+
       let lastTriggerEl = null;
+      let activeSlides = [];
+      let activeIndex = 0;
 
       function getCurrentLang() {
         return document.documentElement.getAttribute("data-lang") || document.documentElement.getAttribute("lang") || "en";
@@ -499,14 +604,28 @@ import Layout from "../layouts/Layout.astro";
         return activeSpan ? activeSpan.textContent || "" : captionEl.textContent || "";
       }
 
-      function openLightbox(src, alt, captionText, triggerEl) {
-        if (!lightbox || !lightboxImg) return;
-        lastTriggerEl = triggerEl || document.activeElement;
-        lightboxImg.src = src;
-        lightboxImg.alt = alt || "Enlarged preview";
+      function renderSlide(index) {
+        if (!activeSlides.length || !lightboxImg) return;
+        activeIndex = (index + activeSlides.length) % activeSlides.length;
+        const slide = activeSlides[activeIndex];
+        lightboxImg.src = slide.src;
+        lightboxImg.alt = slide.alt || "Enlarged preview";
         if (lightboxCaption) {
-          lightboxCaption.textContent = captionText || "";
+          lightboxCaption.textContent = getActiveCaptionText(slide.slot);
         }
+        if (lightboxCounter) {
+          lightboxCounter.textContent = `${activeIndex + 1} / ${activeSlides.length}`;
+        }
+        const multi = activeSlides.length > 1;
+        if (lightboxPrev) lightboxPrev.disabled = !multi;
+        if (lightboxNext) lightboxNext.disabled = !multi;
+      }
+
+      function openLightbox(slides, startIndex, triggerEl) {
+        if (!lightbox || !lightboxImg || !slides.length) return;
+        lastTriggerEl = triggerEl || document.activeElement;
+        activeSlides = slides;
+        renderSlide(startIndex);
         lightbox.classList.add("active");
         lightbox.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -520,6 +639,7 @@ import Layout from "../layouts/Layout.astro";
         lightbox.classList.remove("active");
         lightbox.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        activeSlides = [];
         if (lightboxImg) {
           lightboxImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E";
         }
@@ -529,9 +649,11 @@ import Layout from "../layouts/Layout.astro";
         }
       }
 
-      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-      if (lightboxOverlay) lightboxOverlay.addEventListener("click", closeLightbox);
-      if (lightboxImg) lightboxImg.addEventListener("click", closeLightbox);
+      lightboxClose?.addEventListener("click", closeLightbox);
+      lightboxOverlay?.addEventListener("click", closeLightbox);
+      lightboxImg?.addEventListener("click", closeLightbox);
+      lightboxPrev?.addEventListener("click", () => renderSlide(activeIndex - 1));
+      lightboxNext?.addEventListener("click", () => renderSlide(activeIndex + 1));
 
       document.addEventListener("keydown", (e) => {
         if (!lightbox?.classList.contains("active")) return;
@@ -540,166 +662,63 @@ import Layout from "../layouts/Layout.astro";
           closeLightbox();
           return;
         }
-        if (e.key === "Tab") {
-          // Keep focus contained inside the modal dialog (close button is the sole interactive control)
+        if (e.key === "ArrowLeft" && activeSlides.length > 1) {
           e.preventDefault();
-          lightboxClose?.focus();
+          renderSlide(activeIndex - 1);
+          return;
+        }
+        if (e.key === "ArrowRight" && activeSlides.length > 1) {
+          e.preventDefault();
+          renderSlide(activeIndex + 1);
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = [lightboxPrev, lightboxNext, lightboxClose].filter(
+            (btn) => btn && !btn.disabled
+          );
+          if (!focusables.length) return;
+          const idx = focusables.indexOf(document.activeElement);
+          e.preventDefault();
+          if (e.shiftKey) {
+            const prevIdx = idx <= 0 ? focusables.length - 1 : idx - 1;
+            focusables[prevIdx].focus();
+          } else {
+            const nextIdx = idx === -1 || idx >= focusables.length - 1 ? 0 : idx + 1;
+            focusables[nextIdx].focus();
+          }
         }
       });
 
-      function swapSnapshots(mainSlot, thumbSlot) {
-        const mainFrame = mainSlot.querySelector(".snapshot-frame");
-        const thumbFrame = thumbSlot.querySelector(".snapshot-frame");
-        const mainImg = mainFrame?.querySelector("img");
-        const thumbImg = thumbFrame?.querySelector("img");
-        const mainCaption = mainSlot.querySelector(".snap-caption");
-        const thumbCaption = thumbSlot.querySelector(".snap-caption");
-
-        if (!mainImg || !thumbImg || !mainCaption || !thumbCaption) return;
-
-        mainFrame.classList.add("snap-swapping");
-        thumbFrame.classList.add("snap-swapping");
-        mainCaption.classList.add("snap-swapping");
-
-        setTimeout(() => {
-          const tempSrc = mainImg.src;
-          const tempAlt = mainImg.alt;
-          const tempWidth = mainImg.getAttribute("width");
-          const tempHeight = mainImg.getAttribute("height");
-
-          mainImg.src = thumbImg.src;
-          mainImg.alt = thumbImg.alt;
-          if (thumbImg.getAttribute("width")) mainImg.setAttribute("width", thumbImg.getAttribute("width"));
-          if (thumbImg.getAttribute("height")) mainImg.setAttribute("height", thumbImg.getAttribute("height"));
-
-          thumbImg.src = tempSrc;
-          thumbImg.alt = tempAlt;
-          if (tempWidth) thumbImg.setAttribute("width", tempWidth);
-          if (tempHeight) thumbImg.setAttribute("height", tempHeight);
-
-          const tempEn = mainCaption.getAttribute("data-en") || "";
-          const tempEs = mainCaption.getAttribute("data-es") || "";
-          const thumbEn = thumbCaption.getAttribute("data-en") || "";
-          const thumbEs = thumbCaption.getAttribute("data-es") || "";
-
-          mainCaption.setAttribute("data-en", thumbEn);
-          mainCaption.setAttribute("data-es", thumbEs);
-          const mainEnSpan = mainCaption.querySelector(".lang-en");
-          const mainEsSpan = mainCaption.querySelector(".lang-es");
-          if (mainEnSpan && mainEsSpan) {
-            mainEnSpan.textContent = thumbEn;
-            mainEsSpan.textContent = thumbEs;
-          } else {
-            mainCaption.textContent = getCurrentLang() === "es" ? thumbEs : thumbEn;
-          }
-
-          thumbCaption.setAttribute("data-en", tempEn);
-          thumbCaption.setAttribute("data-es", tempEs);
-          const thumbEnSpan = thumbCaption.querySelector(".lang-en");
-          const thumbEsSpan = thumbCaption.querySelector(".lang-es");
-          if (thumbEnSpan && thumbEsSpan) {
-            thumbEnSpan.textContent = tempEn;
-            thumbEsSpan.textContent = tempEs;
-          } else {
-            thumbCaption.textContent = getCurrentLang() === "es" ? tempEs : tempEn;
-          }
-
-          requestAnimationFrame(() => {
-            mainFrame.classList.remove("snap-swapping");
-            thumbFrame.classList.remove("snap-swapping");
-            mainCaption.classList.remove("snap-swapping");
-          });
-        }, 140);
-      }
-
-      function bindZoomFrame(frame, slot, ariaEn, ariaEs) {
-        const lang = getCurrentLang();
-        frame.classList.add("clickable-snap");
-        frame.setAttribute("tabindex", "0");
-        frame.setAttribute("role", "button");
-        frame.setAttribute("data-aria-en", ariaEn);
-        frame.setAttribute("data-aria-es", ariaEs);
-        frame.setAttribute("aria-label", lang === "es" ? ariaEs : ariaEn);
-      }
-
       const galleries = document.querySelectorAll(".dossier-snapshots");
       galleries.forEach((gallery) => {
-        if (gallery.classList.contains("snapshots-duo")) {
-          const slots = gallery.querySelectorAll(".snapshot-slot");
-          slots.forEach((slot) => {
+        const slots = Array.from(gallery.querySelectorAll(".snapshot-slot"));
+        const gallerySlides = slots
+          .map((slot) => {
             const frame = slot.querySelector(".snapshot-frame");
-            if (!frame) return;
+            const img = frame?.querySelector("img");
+            if (!frame || !img) return null;
+            return { slot, frame, src: img.src, alt: img.alt };
+          })
+          .filter(Boolean);
 
-            bindZoomFrame(frame, slot, "Enlarge snapshot preview", "Ampliar vista previa");
+        const lang = getCurrentLang();
+        gallerySlides.forEach((item, index) => {
+          const { frame } = item;
+          frame.classList.add("clickable-snap");
+          frame.setAttribute("tabindex", "0");
+          frame.setAttribute("role", "button");
+          frame.setAttribute("data-aria-en", "Enlarge snapshot preview");
+          frame.setAttribute("data-aria-es", "Ampliar vista previa");
+          frame.setAttribute("aria-label", lang === "es" ? "Ampliar vista previa" : "Enlarge snapshot preview");
 
-            frame.addEventListener("click", () => {
-              const img = frame.querySelector("img");
-              if (img) {
-                openLightbox(img.src, img.alt, getActiveCaptionText(slot), frame);
-              }
-            });
-
-            frame.addEventListener("keydown", (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                frame.click();
-              }
-            });
-          });
-          return;
-        }
-
-        const mainSlot = gallery.querySelector(".snapshot-slot.main-snap");
-        const subGrid = gallery.querySelector(".snapshot-sub-grid");
-        if (!mainSlot || !subGrid) return;
-
-        const mainFrame = mainSlot.querySelector(".snapshot-frame");
-        if (mainFrame) {
-          bindZoomFrame(mainFrame, mainSlot, "Enlarge snapshot preview", "Ampliar vista previa");
-
-          mainFrame.addEventListener("click", () => {
-            const mainImg = mainFrame.querySelector("img");
-            if (mainImg) {
-              openLightbox(mainImg.src, mainImg.alt, getActiveCaptionText(mainSlot), mainFrame);
-            }
+          frame.addEventListener("click", () => {
+            openLightbox(gallerySlides, index, frame);
           });
 
-          mainFrame.addEventListener("keydown", (e) => {
+          frame.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              mainFrame.click();
-            }
-          });
-        }
-
-        const thumbSlots = subGrid.querySelectorAll(".snapshot-slot");
-        thumbSlots.forEach((thumbSlot) => {
-          const thumbFrame = thumbSlot.querySelector(".snapshot-frame");
-          if (!thumbFrame) return;
-
-          bindZoomFrame(
-            thumbFrame,
-            thumbSlot,
-            "Open or switch snapshot preview",
-            "Abrir o cambiar vista previa"
-          );
-
-          thumbFrame.addEventListener("click", () => {
-            const isTabletOrMobile = window.matchMedia("(max-width: 1040px)").matches;
-            if (isTabletOrMobile) {
-              swapSnapshots(mainSlot, thumbSlot);
-            } else {
-              const thumbImg = thumbFrame.querySelector("img");
-              if (thumbImg) {
-                openLightbox(thumbImg.src, thumbImg.alt, getActiveCaptionText(thumbSlot), thumbFrame);
-              }
-            }
-          });
-
-          thumbFrame.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              thumbFrame.click();
+              frame.click();
             }
           });
         });
